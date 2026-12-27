@@ -60,6 +60,11 @@ def create_ticket(data: TicketCreate, session: SessionDep):
     return ticket
 
 
+@router.get("", response_model=list[TicketRead])
+def list_tickets(session: SessionDep):
+    return session.scalars(select(Ticket).order_by(Ticket.ticket_id)).all()
+
+
 @router.get("/{ticket_id}", response_model=TicketRead)
 def get_ticket(ticket_id: DatabaseId, session: SessionDep):
     ticket = session.get(Ticket, ticket_id)
