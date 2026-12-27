@@ -50,6 +50,11 @@ Customers and agents share one table.
 7. New tickets start with Medium priority, which an agent can change.
 8. If any part of an update is invalid, the whole update is rejected.
 9. Sending the status a ticket already has does nothing and is not an error.
+10. New tickets are created with a `customer_email`, and the ticket stores that user's `customer_id`. The email is matched to a user ignoring upper and lower case.
+11. If no user has that email, a new user with the `customer` role is created. The new user and the ticket are saved together, so if one fails, neither is saved.
+12. A `customer_email` that is not a valid email returns `422`.
+13. Agents can report tickets too, so `customer_email` can belong to an agent.
+14. `ticket_name` cannot be empty or only spaces. This returns `422`.
 
 ## Endpoints
 

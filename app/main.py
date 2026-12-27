@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app import models  # noqa: F401  (importing this registers the tables on Base)
+from app import tickets
 from app.database import Base, engine
 
 
@@ -14,3 +14,4 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Help Desk Ticketing", lifespan=lifespan)
+app.include_router(tickets.router)

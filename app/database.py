@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine, event
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, Session
 
 DATABASE_URL = "sqlite:///helpdesk.db"
 
@@ -15,3 +15,9 @@ def enable_foreign_keys(dbapi_connection, connection_record):
 
 class Base(DeclarativeBase):
     pass
+
+
+def get_session():
+    """Give each request its own session, and close it when the request ends."""
+    with Session(engine) as session:
+        yield session
