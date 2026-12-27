@@ -13,7 +13,7 @@ Customers and agents share one table.
 | Field     | Type | Required | Notes                 |
 | --------- | ---- | -------- | --------------------- |
 | `user_id` | int  | Yes      | Set by the system     |
-| `email`   | str  | Yes      |                       |
+| `email`   | str  | Yes      | Must be unique        |
 | `role`    | enum | Yes      | `customer` or `agent` |
 
 ### Tickets
